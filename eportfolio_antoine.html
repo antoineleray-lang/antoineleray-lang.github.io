@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ePortfolio Antoine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafaf8;
+    --bg2: #f3f2ee;
+    --bg3: #eceae3;
+    --text: #1a1a18;
+    --text2: #5c5b57;
+    --text3: #9a9891;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --accent: #2e6b4f;
+    --accent-light: #e1f5ee;
+    --accent-mid: #9fe1cb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: #1c2b23;
+    color: #e8ede9;
+    padding: 2.5rem 1.75rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f0f5f1;
+  }
+
+  .sidebar-role {
+    font-size: 12px;
+    color: #8aab8e;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 5px;
+  }
+
+  .sidebar-divider {
+    height: 0.5px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #5c7a61;
+    margin-bottom: 0.6rem;
+  }
+
+  .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #a8bfaa;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.07);
+    color: #f0f5f1;
+  }
+  .nav-link.active { color: #7fd4a2; }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #3a6e4a;
+    flex-shrink: 0;
+  }
+  .nav-link.active .nav-dot { background: #7fd4a2; }
+
+  .sidebar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #8aab8e;
+    padding: 3px 0;
+  }
+  .sidebar-badge::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #3a6e4a;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    font-size: 11px;
+    color: #3a5240;
+    padding-top: 1rem;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 3rem 3rem 4rem;
+    max-width: 860px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .section.visible { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-intro {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    font-size: 12px;
+    color: var(--text3);
+    white-space: nowrap;
+    padding: 3px 10px;
+    background: var(--bg2);
+    border-radius: 100px;
+    border: 0.5px solid var(--border);
+    margin-top: 2px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 0.5px solid var(--border);
+    color: var(--text2);
+    background: var(--bg2);
+  }
+  .tag.green { background: #e1f5ee; color: #0f6e56; border-color: #9fe1cb; }
+  .tag.blue { background: #e6f1fb; color: #185fa5; border-color: #b5d4f4; }
+  .tag.amber { background: #faeeda; color: #854f0b; border-color: #fac775; }
+  .tag.purple { background: #eeedfe; color: #3c3489; border-color: #cecbf6; }
+  .tag.coral { background: #faece7; color: #993c1d; border-color: #f5c4b3; }
+
+  /* ── WEELY FEATURED ── */
+  .weely-hero {
+    background: linear-gradient(135deg, #1c2b23 0%, #2e6b4f 100%);
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.25rem;
+    color: #e8f5ec;
+    position: relative;
+    overflow: hidden;
+  }
+  .weely-hero::before {
+    content: 'W';
+    position: absolute;
+    right: -10px;
+    top: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .weely-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7fd4a2;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .weely-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #f0f5f1;
+  }
+  .weely-subtitle {
+    font-size: 14px;
+    color: #9fc4a8;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+    max-width: 520px;
+  }
+  .weely-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+  .weely-stat {
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .weely-stat-num {
+    font-size: 18px;
+    font-weight: 500;
+    color: #7fd4a2;
+    font-family: 'Playfair Display', serif;
+  }
+  .weely-stat-label {
+    font-size: 11px;
+    color: #5c7a61;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .weely-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .weely-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(127,212,162,0.12);
+    color: #7fd4a2;
+    border: 0.5px solid rgba(127,212,162,0.25);
+  }
+
+  .weely-detail-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .weely-detail-title {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .weely-detail-body {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+  .weely-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 8px; bottom: 0;
+    width: 0.5px;
+    background: var(--border2);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -21px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--border2);
+  }
+  .tl-item:first-child::before {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .tl-date {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .tl-sub {
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .skill-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .icon-green { background: #e1f5ee; color: #0f6e56; }
+  .icon-blue { background: #e6f1fb; color: #185fa5; }
+  .icon-amber { background: #faeeda; color: #854f0b; }
+  .icon-purple { background: #eeedfe; color: #534ab7; }
+  .icon-coral { background: #faece7; color: #993c1d; }
+
+  .skill-item {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.4;
+  }
+  .skill-item:last-child { border-bottom: none; }
+  .s-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .d-green { background: #1d9e75; }
+  .d-blue { background: #378add; }
+  .d-amber { background: #ba7517; }
+  .d-purple { background: #7f77dd; }
+  .d-coral { background: #d85a30; }
+
+  /* ── PERSPECTIVES ── */
+  .blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text2);
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+    margin: 0 0 2rem;
+    line-height: 1.65;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  .horizon-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .horizon-title { font-size: 13px; font-weight: 500; margin-bottom: 0.5rem; }
+  .horizon-body { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
+
+  .coherence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .coh-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .coh-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text3);
+    margin-bottom: 0.5rem;
+  }
+  .coh-item {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0;
+    line-height: 1.45;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .coh-item:last-child { border-bottom: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .main { padding: 2rem 1.25rem; }
+    .weely-grid, .two-col, .coherence-grid, .skills-grid, .weely-detail-grid {
+      grid-template-columns: 1fr;
+    }
+    .weely-hero::before { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-name">Antoine</div>
+      <div class="sidebar-role">Management Engineering · LSM UCLouvain</div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div>
+      <div class="sidebar-section-label">Navigation</div>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" onclick="showSection('trajectory', this)">
+          <span class="nav-dot"></span> Trajectoire
+        </a>
+        <a class="nav-link" onclick="showSection('weely', this)">
+          <span class="nav-dot"></span> Weely
+        </a>
+        <a class="nav-link" onclick="showSection('projets', this)">
+          <span class="nav-dot"></span> Autres projets
+        </a>
+        <a class="nav-link" onclick="showSection('competences', this)">
+          <span class="nav-dot"></span> Compétences
+        </a>
+        <a class="nav-link" onclick="showSection('perspectives', this)">
+          <span class="nav-dot"></span> Perspectives
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div>
+      <div class="sidebar-section-label">Profil</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span class="sidebar-badge">Bruxelles, Belgique</span>
+        <span class="sidebar-badge">Master en cours</span>
+        <span class="sidebar-badge">Entrepreneur</span>
+        <span class="sidebar-badge">Tech · Durabilité · Impact</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      ePortfolio · Antoine<br>UCLouvain Louvain School of Management
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TRAJECTOIRE -->
+    <section id="trajectory" class="section visible">
+      <div class="section-eyebrow">Mon parcours</div>
+      <h1 class="section-title">Trajectoire</h1>
+      <p class="section-intro">Un parcours construit à l'intersection de la stratégie, de la durabilité et de l'entrepreneuriat. Toujours en mode projet, toujours ancré dans l'action.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2024–2026</div>
+          <div class="tl-title">Master en Management Engineering</div>
+          <div class="tl-sub">UCLouvain — Louvain School of Management, groupe INGE 31. Spécialisation en économie environnementale, gestion des risques quantitatifs, entrepreneuriat et problématiques managériales actuelles. Format intensif : simulations, cas réels, projets en équipe.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">En parallèle · Startup</div>
+          <div class="tl-title">Weely · Co-fondateur</div>
+          <div class="tl-sub">Revalorisation de conteneurs maritimes en parkings à vélos sécurisés et connectés. Modèle CaaS (Container as a Service) : location, maintenance, connectivité et déplacement des conteneurs assurés par Weely. Conception du business model, pitch deck investisseurs et assets visuels 3D.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2024</div>
+          <div class="tl-title">Cas Schréder · LLSMS2902</div>
+          <div class="tl-sub">Analyse stratégique intégrée : Flourishing Business Canvas, CBA avec coût social du carbone (SCC), recommandations de politique environnementale pour une PME industrielle belge.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Antérieur</div>
+          <div class="tl-title">IngénieuxSud · Pompage solaire, DRC</div>
+          <div class="tl-sub">Projet humanitaire pour le village de Nzadi (République Démocratique du Congo). Conception d'un système de pompage solaire : revue de littérature, dimensionnement technique, présentation finale. Groupe 13.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEELY -->
+    <section id="weely" class="section">
+      <div class="section-eyebrow">Projet entrepreneurial principal</div>
+      <h1 class="section-title">Weely</h1>
+      <p class="section-intro">Ma startup : revalorisation de conteneurs maritimes en parkings à vélos sécurisés et connectés, proposés en service CaaS (Container as a Service).</p>
+
+      <div class="weely-hero">
+        <div class="weely-eyebrow">Startup fondée en cours de master</div>
+        <div class="weely-title">Weely</div>
+        <div class="weely-subtitle">Weely transforme des conteneurs maritimes en fin de vie en parkings à vélos sécurisés et connectés. Le tout proposé en location : Weely gère la maintenance, la connectivité et peut déplacer les conteneurs selon les besoins du client.</div>
+        <div class="weely-tags">
+          <span class="weely-tag">Upcycling maritime</span>
+          <span class="weely-tag">Parking vélo connecté</span>
+          <span class="weely-tag">CaaS</span>
+          <span class="weely-tag">Mobilité durable</span>
+          <span class="weely-tag">B2B</span>
+        </div>
+        <div class="weely-grid">
+          <div class="weely-stat">
+            <div class="weely-stat-num">CaaS</div>
+            <div class="weely-stat-label">Modèle économique</div>
+          </div>
+          <div class="weely-stat">
+            <div class="weely-stat-num">Upcycling</div>
+            <div class="weely-stat-label">Conteneurs maritimes</div>
+          </div>
+          <div class="weely-stat">
+            <div class="weely-stat-num">Connecté</div>
+            <div class="weely-stat-label">Sécurité & IoT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weely-detail-grid">
+        <div class="weely-detail-card">
+          <div class="weely-detail-title">Problème adressé</div>
+          <div class="weely-detail-body">Le stationnement vélo sécurisé est insuffisant dans les espaces urbains, les entreprises et les gares. Les conteneurs maritimes arrivent en fin de vie par millions chaque année sans valorisation adaptée. Weely connecte ces deux réalités pour créer une infrastructure de stationnement robuste, sécurisée et durable.</div>
+        </div>
+        <div class="weely-detail-card">
+          <div class="weely-detail-title">Le modèle CaaS</div>
+          <div class="weely-detail-body">Container as a Service : le client loue le conteneur sans investissement initial. Weely assure l'installation, la maintenance complète, la connectivité (accès digital, monitoring) et la relocalisation si nécessaire. Un service clé en main qui réduit les frictions à l'adoption et génère des revenus récurrents.</div>
+        </div>
+        <div class="weely-detail-card">
+          <div class="weely-detail-title">Ce que j'apporte</div>
+          <div class="weely-detail-body">Coordination de l'équipe fondatrice, structuration du business model CaaS, rédaction et design du pitch deck investisseurs, création d'assets visuels 3D pour les présentations. Pilotage de la stratégie commerciale et identification des premiers clients cibles.</div>
+        </div>
+        <div class="weely-detail-card">
+          <div class="weely-detail-title">Apprentissages clés</div>
+          <div class="weely-detail-body">Construire un modèle économique récurrent autour d'un produit physique. Apprendre à vendre un service plutôt qu'un bien, articuler la valeur du CaaS face à un achat classique, et gérer les contraintes opérationnelles d'une startup hardware en conditions réelles.</div>
+        </div>
+      </div>
+
+      <div class="weely-detail-card" style="margin-top:0;">
+        <div class="weely-detail-title">Contexte & ambition</div>
+        <div class="weely-detail-body">Weely naît de deux constats convergents : les villes européennes investissent massivement dans les infrastructures vélo, et les conteneurs maritimes représentent une ressource sous-valorisée disponible en grande quantité. En combinant upcycling, connectivité et modèle locatif, Weely se positionne sur un marché en pleine croissance avec une barrière à l'entrée faible pour le client. L'ambition est de devenir la référence du stationnement vélo sécurisé en Europe, en commençant par le marché belge.</div>
+      </div>
+    </section>
+
+    <!-- AUTRES PROJETS -->
+    <section id="projets" class="section">
+      <div class="section-eyebrow">Expériences</div>
+      <h1 class="section-title">Autres projets</h1>
+      <p class="section-intro">Projets académiques et explorations entrepreneuriales qui ont forgé mes compétences analytiques et ma sensibilité à l'impact.</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Cas Schréder · Économie environnementale</div>
+          <span class="card-meta">Académique · LLSMS2902</span>
+        </div>
+        <div class="card-body">Analyse stratégique complète intégrant le Flourishing Business Canvas, une analyse coût-bénéfice avec coût social du carbone (SCC), et des recommandations de politique environnementale pour Schréder, PME industrielle belge spécialisée dans l'éclairage urbain.</div>
+        <div class="card-tags">
+          <span class="tag green">CBA / SCC</span>
+          <span class="tag green">Flourishing Business Canvas</span>
+          <span class="tag amber">Politique publique</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Place2Be · Application événementielle</div>
+          <span class="card-meta">Startup · Prototype</span>
+        </div>
+        <div class="card-body">Application mobile pour découvrir les événements autour de soi, avec une interface de swipe inspirée de Tinder. L'idée : rendre la découverte d'événements locaux intuitive et engageante. Développé avec des cofondateurs jusqu'au stade du prototypage avant d'arrêter le projet.</div>
+        <div class="card-tags">
+          <span class="tag purple">Mobile · Prototype</span>
+          <span class="tag blue">Événementiel</span>
+          <span class="tag coral">Co-fondateur</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">IngénieuxSud · Pompage solaire, DRC</div>
+          <span class="card-meta">Humanitaire · Groupe 13</span>
+        </div>
+        <div class="card-body">Conception d'un système de pompage d'eau solaire pour le village de Nzadi en République Démocratique du Congo. Revue de littérature technique, dimensionnement du système, analyse des contraintes locales et présentation finale devant jury.</div>
+        <div class="card-tags">
+          <span class="tag green">Énergie solaire</span>
+          <span class="tag green">Développement</span>
+          <span class="tag amber">DRC · Terrain</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" class="section">
+      <div class="section-eyebrow">Savoir-faire</div>
+      <h1 class="section-title">Compétences</h1>
+      <p class="section-intro">Un profil multidisciplinaire combinant rigueur analytique, sensibilité tech et posture entrepreneuriale.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-blue">$</span>
+            Stratégie & Finance
+          </div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Modélisation financière (P&L, ROI/ROE, valuation)</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Analyse coût-bénéfice (SCC, CBA)</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Gestion des risques quantitatifs (VaR, EVT, GPD)</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Veille concurrentielle & positionnement marché</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-green">↻</span>
+            Durabilité & Impact
+          </div>
+          <div class="skill-item"><span class="s-dot d-green"></span>Économie environnementale (Flourishing Business Canvas)</div>
+          <div class="skill-item"><span class="s-dot d-green"></span>Analyse Scope 3 / émissions supply chain</div>
+          <div class="skill-item"><span class="s-dot d-green"></span>Politique climatique & fiscalité carbone</div>
+          <div class="skill-item"><span class="s-dot d-green"></span>Durabilité sociale & ESG</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-purple">⌨</span>
+            Tech & Automation
+          </div>
+          <div class="skill-item"><span class="s-dot d-purple"></span>Make.com / n8n / Zapier (automatisation)</div>
+          <div class="skill-item"><span class="s-dot d-purple"></span>API Claude & intégration LLM</div>
+          <div class="skill-item"><span class="s-dot d-purple"></span>LaTeX, Notion, GitHub</div>
+          <div class="skill-item"><span class="s-dot d-purple"></span>Flutter / Supabase (bases dev mobile)</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-coral">✦</span>
+            Entrepreneuriat
+          </div>
+          <div class="skill-item"><span class="s-dot d-coral"></span>Idéation, validation de concept, MVP</div>
+          <div class="skill-item"><span class="s-dot d-coral"></span>Pitch deck & présentation investisseurs</div>
+          <div class="skill-item"><span class="s-dot d-coral"></span>Design thinking orienté projet</div>
+          <div class="skill-item"><span class="s-dot d-coral"></span>Recherche de financement (subventions Wallonie)</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-amber">◎</span>
+            Soft Skills
+          </div>
+          <div class="skill-item"><span class="s-dot d-amber"></span>Travail en équipe projet & simulations</div>
+          <div class="skill-item"><span class="s-dot d-amber"></span>Prise de parole & argumentation structurée</div>
+          <div class="skill-item"><span class="s-dot d-amber"></span>Adaptabilité multidisciplinaire</div>
+          <div class="skill-item"><span class="s-dot d-amber"></span>Curiosité technologique appliquée</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">
+            <span class="skill-icon icon-blue">✎</span>
+            Langues & Communication
+          </div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Français · langue maternelle</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Anglais · niveau professionnel</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Rédaction académique & professionnelle</div>
+          <div class="skill-item"><span class="s-dot d-blue"></span>Présentation orale (simulations, jurys)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSPECTIVES -->
+    <section id="perspectives" class="section">
+      <div class="section-eyebrow">Vision & réflexion</div>
+      <h1 class="section-title">Perspectives</h1>
+
+      <blockquote class="blockquote">"Je me vois à l'intersection de la technologie, de l'entrepreneuriat et de la transition écologique. Là où les outils numériques peuvent accélérer un impact réel."</blockquote>
+
+      <div class="two-col">
+        <div class="horizon-card">
+          <div class="horizon-title">Court terme</div>
+          <div class="horizon-body">Finaliser mon master avec une spécialisation solide en stratégie durable. Faire grandir Weely jusqu'à un premier MVP validé sur le marché belge. Développer mes compétences en développement produit, pitch et levée de fonds early-stage.</div>
+        </div>
+        <div class="horizon-card">
+          <div class="horizon-title">Moyen terme</div>
+          <div class="horizon-body">Scaler Weely vers les marchés néerlandais et français. Ou, si l'aventure entrepreneuriale prend un autre tournant, rejoindre une structure en hypercroissance pour développer une expertise stratégique terrain en lien avec la durabilité ou la tech.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title" style="margin-bottom:0.6rem;">Ce que mon parcours révèle</div>
+        <div class="card-body">Mon parcours montre une cohérence forte entre curiosité intellectuelle et passage à l'action. Chaque projet académique, que ce soit le cas Schréder ou le projet au DRC, m'a appris à argumenter sur des enjeux complexes avec rigueur. Weely m'a appris à construire, itérer et convaincre dans le monde réel. Ce que je recherche dans une carrière : des problèmes difficiles, une équipe engagée, et la liberté de créer quelque chose qui compte.</div>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <p class="section-eyebrow" style="margin-bottom:1rem;">Trois fils rouges</p>
+        <div class="coherence-grid">
+          <div class="coh-card">
+            <div class="coh-label" style="color:#0f6e56;">Durabilité</div>
+            <div class="coh-item">Du DRC à Schréder</div>
+            <div class="coh-item">De Schréder à Weely</div>
+            <div class="coh-item">Toujours ancré dans l'impact réel</div>
+          </div>
+          <div class="coh-card">
+            <div class="coh-label" style="color:#534ab7;">Technologie</div>
+            <div class="coh-item">Make.com, API Claude, LaTeX</div>
+            <div class="coh-item">La tech comme levier</div>
+            <div class="coh-item">Pas comme finalité</div>
+          </div>
+          <div class="coh-card">
+            <div class="coh-label" style="color:#993c1d;">Entrepreneuriat</div>
+            <div class="coh-item">Weely en parallèle du master</div>
+            <div class="coh-item">Mode startup naturel</div>
+            <div class="coh-item">Exécution sous contrainte</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  if (el) el.classList.add('active');
+}
+</script>
+</body>
+</html>
